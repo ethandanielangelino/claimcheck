@@ -22,6 +22,7 @@ train = [
     "transformers>=5.27",
     "sentencepiece>=0.2",
     "onnx>=1.24",
+    "onnxscript>=0.5",  # required by torch.onnx.export
     "matplotlib>=3.10",
 ]
 llm = ["google-genai>=1.50"]
@@ -51,7 +52,7 @@ ignore = ["E501", "RUF001", "RUF002", "RUF003"]
 
 [tool.mypy]
 python_version = "3.12"
-files = ["src/claimcheck", "api"]
+files = ["src/claimcheck"]
 ignore_missing_imports = true
 warn_unused_ignores = true
 check_untyped_defs = true

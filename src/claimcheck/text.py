@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import re
 import unicodedata
+from collections.abc import Callable
 
 _ABBREVIATIONS = {
     "mr", "mrs", "ms", "dr", "prof", "sr", "jr", "st", "vs", "etc", "e.g", "i.e", "no", "fig",
@@ -166,35 +167,43 @@ def overlap(claim: str, passage: str) -> float:
     return len(wanted & set(words(passage))) / len(wanted)
 
 
-def chunk_source(source: str, max_words: int, overlap_sentences: int = 2) -> list[str]:
+def count_words(text: str) -> int:
+    return len(text.split())
+
+
+def chunk_source(
+    source: str,
+    limit: int,
+    overlap_sentences: int = 2,
+    size_of: Callable[[str], int] = count_words,
+) -> list[str]:
     """Split a long source into windows of whole sentences that overlap slightly.
 
-    Sentences longer than a window (tables, JSON) are cut by words, so nothing is ever dropped.
+    `size_of` measures a piece of text: words by default, or a tokenizer's count for a model.
+    Anything longer than a window (tables, JSON) is halved until it fits, so nothing is dropped.
     """
-    if len(source.split()) <= max_words:
+    if size_of(source) <= limit:
         return [source]
-    pieces: list[str] = []
-    for sentence in sentences(source):
-        tokens = sentence.split()
-        if len(tokens) <= max_words:
-            pieces.append(sentence)
-        else:
-            pieces += [
-                " ".join(tokens[i : i + max_words]) for i in range(0, len(tokens), max_words)
-            ]
+
+    def fit(piece: str) -> list[tuple[str, int]]:
+        size, tokens = size_of(piece), piece.split()
+        if size <= limit:
+            return [(piece, size)]
+        if len(tokens) < 2:  # one enormous "word"
+            half = len(piece) // 2
+            return fit(piece[:half]) + fit(piece[half:])
+        half = len(tokens) // 2
+        return fit(" ".join(tokens[:half])) + fit(" ".join(tokens[half:]))
+
+    pieces = [part for sentence in sentences(source) for part in fit(sentence)]
     chunks: list[str] = []
-    current: list[str] = []
-    size = 0
-    for piece in pieces:
-        n = len(piece.split())
-        if current and size + n > max_words:
-            chunks.append(" ".join(current))
-            tail = current[-overlap_sentences:] if overlap_sentences else []
-            while tail and sum(len(p.split()) for p in tail) + n > max_words:
-                tail = tail[1:]
-            current, size = list(tail), sum(len(p.split()) for p in tail)
-        current.append(piece)
-        size += n
-    if current:
-        chunks.append(" ".join(current))
+    current: list[tuple[str, int]] = []
+    for piece, size in pieces:
+        if current and sum(n for _, n in current) + size > limit:
+            chunks.append(" ".join(p for p, _ in current))
+            current = current[-overlap_sentences:] if overlap_sentences else []
+            while current and sum(n for _, n in current) + size > limit:
+                current = current[1:]
+        current.append((piece, size))
+    chunks.append(" ".join(p for p, _ in current))
     return chunks
