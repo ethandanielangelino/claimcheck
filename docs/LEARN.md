@@ -20,7 +20,7 @@ Every idea used so far, in plain English, with an example from this project. Sec
 
 **Training, validation and test.** Training data teaches the model. Validation data is for choosing between options. Test data is looked at once, at the end. Choosing with test data is like practising on the exam paper.
 
-**Leakage.** When test content sneaks into training, scores look better than they are. RAGTruth has six answers for each source, so a random split would put the same source on both sides. We split by source. We also look for shared runs of 13 words, which found 9 near-copies in the official test split that exact matching missed.
+**Leakage.** When test content sneaks into training, scores look better than they are. RAGTruth has six answers for each source, so a random split would put the same source on both sides. We split by source. We also look for shared runs of 13 words, and drop a test document if 30% or more of it repeats training text. That removed 9 of 450 in the official test split, sharing 30% to 65%. Exact matching found none. Four of the nine are restaurant listings, where some of the match may just be standard form fields, so the check errs on the careful side.
 
 **Class imbalance.** Only about 12% of RAGTruth training claims are unsupported. A model could do well in training by ignoring them. We pick more of the rare ones and make mistakes on them cost more (class weights).
 
@@ -52,7 +52,7 @@ Every idea used so far, in plain English, with an example from this project. Sec
 
 1. **Why not report plain accuracy?** Most claims are supported, so a method that catches nothing would look excellent. Balanced accuracy gives each group equal say.
 2. **How did you get your ranges?** A cluster bootstrap with 2,000 repeats, re-drawing documents because claims within one are related.
-3. **How do you know there is no leakage?** I split by source or Wikipedia page and check for shared runs of 13 words. It found real near-copies in an official split. It would not catch a full paraphrase.
+3. **How do you know there is no leakage?** I split by source or Wikipedia page and check for shared runs of 13 words. It removed 9 of 450 documents from an official test split for sharing 30% to 65% of their text with training. It would not catch a full paraphrase.
 4. **Two ranges overlap. Are the methods the same?** Not necessarily. Both were tested on the same claims, so the right check is a paired one: look at the range of the *difference*.
 5. **Why train a small model when large ones exist?** Cost, speed and privacy. The honest answer is the dial: it shows what accuracy each dollar buys.
 6. **Why an encoder and not a small chat model?** The output is one of three labels. An encoder gives probabilities directly, in one pass, on a CPU.

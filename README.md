@@ -32,7 +32,7 @@ flowchart LR
 
 - **Same test for every method.** One script runs them all. Every number on the site comes from `results/*.json`.
 - **Honest ranges.** The 95% ranges re-draw whole documents, because claims from one document tend to fail together.
-- **Leak checks.** Test documents that repeat training text are removed. This caught 9 near-copies inside RAGTruth's own official test split.
+- **Leak checks.** A test document is removed if 30% or more of it repeats training text. That removed 9 of the 450 documents in RAGTruth's official test split, which shared 30% to 65%.
 
 ## Limits
 
