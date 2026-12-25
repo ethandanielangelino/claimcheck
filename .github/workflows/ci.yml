@@ -1,0 +1,51 @@
+name: CI
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+      - run: uv sync --frozen --extra serve --extra llm
+      # The CPU build of PyTorch is far smaller than the default one.
+      - run: uv pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: uv pip install "transformers>=5.27" sentencepiece onnx onnxscript
+      - run: uv run --no-sync ruff check .
+      - run: uv run --no-sync ruff format --check .
+      - run: uv run --no-sync mypy
+      - run: uv run --no-sync pytest -q
+      - name: Fast evaluation on the small samples
+        run: >
+          uv run --no-sync python -m claimcheck.evaluate --method always_supported --method word_overlap
+          --sets fixture_vitaminc fixture_ragtruth --results /tmp/fast --score
+      - name: Published tables must match the saved answers
+        run: |
+          uv run --no-sync python -m claimcheck.evaluate --score > /dev/null
+          git diff --exit-code results/summary.json results/TABLE.md
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: uv sync --frozen --extra serve --extra llm
+        working-directory: .
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run build
+        env:
+          NEXT_PUBLIC_API_URL: http://localhost:8100
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e

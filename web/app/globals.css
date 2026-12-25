@@ -1,0 +1,81 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* A proofreader's desk: a cutting mat, white sheets, and four pencils. */
+:root {
+  color-scheme: light;
+  --mat: #d6e2dc;
+  --mat-line: #c6d5cd;
+  --sheet: #ffffff;
+  --ink: #17222b;
+  --soft: #45545d;
+  --line: #72857c;
+  --blue: #1b5a9e;
+  --green: #17673a;
+  --red: #b0231b;
+  --amber: #855500;
+  --wash: #e9f0f8;
+}
+.dark {
+  color-scheme: dark;
+  --mat: #101b18;
+  --mat-line: #1a2824;
+  --sheet: #1c2925;
+  --ink: #e7efeb;
+  --soft: #aebdb6;
+  --line: #72857c;
+  --blue: #93c1f3;
+  --green: #83d49f;
+  --red: #ff9e94;
+  --amber: #f0bf60;
+  --wash: #253747;
+}
+@theme inline {
+  --color-mat: var(--mat);
+  --color-sheet: var(--sheet);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-blue: var(--blue);
+  --color-wash: var(--wash);
+  --font-serif: "Literata Variable", Georgia, serif;
+  --font-sans: "Archivo Variable", system-ui, sans-serif;
+}
+body {
+  background-color: var(--mat);
+  background-image:
+    linear-gradient(var(--mat-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--mat-line) 1px, transparent 1px);
+  background-size: 32px 32px;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.sheet { background: var(--sheet); border: 1px solid var(--line); }
+.proof { font-family: var(--font-serif); font-size: 1.0625rem; line-height: 1.7; }
+
+[data-label="supported"] { --pencil: var(--green); }
+[data-label="contradicted"] { --pencil: var(--red); }
+[data-label="not_found"] { --pencil: var(--amber); }
+.evidence { background: none; color: inherit; border-bottom: 2px solid var(--pencil); transition: background-color 120ms; }
+.evidence[data-active="true"] { background: var(--wash); border-bottom-width: 4px; }
+[data-label="contradicted"] .claim-text { text-decoration: line-through; text-decoration-color: var(--pencil); text-decoration-thickness: 2px; }
+.thread { fill: none; stroke: var(--pencil); stroke-width: 1.75; transition: opacity 120ms; }
+.thread[data-active="true"] { stroke-width: 3.5; }
+.threads[data-any="true"] .thread:not([data-active="true"]) { opacity: 0.25; }
+@media (prefers-reduced-motion: no-preference) {
+  .thread { stroke-dasharray: 1; animation: draw 700ms ease-out both; animation-delay: calc(var(--i) * 110ms); }
+  @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+}
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition: none !important; animation: none !important; } }
+
+input[type="range"] { accent-color: var(--blue); height: 44px; width: 100%; cursor: pointer; }
+.button { display: inline-flex; align-items: center; min-height: 48px; padding: 0 1.25rem; font-weight: 600; background: var(--ink); color: var(--sheet); }
+.button:disabled { opacity: 0.6; }
+.button-plain { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1rem; border: 1px solid var(--line); background: var(--sheet); color: var(--ink); }
+.link { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+table { border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 0.5rem 1rem 0.5rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }

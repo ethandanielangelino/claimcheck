@@ -1,0 +1,517 @@
+{
+ "sample": true,
+ "warning": "Simulated numbers from claimcheck.sample. They describe no real model.",
+ "small": "a small model",
+ "large": "a large model",
+ "recommended_dial": 0.85,
+ "sets": {
+  "sample_a": [
+   {
+    "dial": 0.0,
+    "share_sent": 0.0,
+    "balanced_accuracy": {
+     "value": 0.8131,
+     "low": 0.7895,
+     "high": 0.8355
+    },
+    "usd_per_1000_claims": 0.001396,
+    "typical_ms": 160.2,
+    "slowest_5pct_ms": 268.5
+   },
+   {
+    "dial": 0.05,
+    "share_sent": 0.032,
+    "balanced_accuracy": {
+     "value": 0.8241,
+     "low": 0.8016,
+     "high": 0.8461
+    },
+    "usd_per_1000_claims": 0.065396,
+    "typical_ms": 162.2,
+    "slowest_5pct_ms": 337.5
+   },
+   {
+    "dial": 0.1,
+    "share_sent": 0.07,
+    "balanced_accuracy": {
+     "value": 0.8423,
+     "low": 0.8208,
+     "high": 0.863
+    },
+    "usd_per_1000_claims": 0.141396,
+    "typical_ms": 164.2,
+    "slowest_5pct_ms": 1031.0
+   },
+   {
+    "dial": 0.15,
+    "share_sent": 0.0987,
+    "balanced_accuracy": {
+     "value": 0.8589,
+     "low": 0.839,
+     "high": 0.8778
+    },
+    "usd_per_1000_claims": 0.19873,
+    "typical_ms": 168.5,
+    "slowest_5pct_ms": 1432.3
+   },
+   {
+    "dial": 0.2,
+    "share_sent": 0.1353,
+    "balanced_accuracy": {
+     "value": 0.8721,
+     "low": 0.852,
+     "high": 0.8909
+    },
+    "usd_per_1000_claims": 0.272063,
+    "typical_ms": 168.9,
+    "slowest_5pct_ms": 1721.3
+   },
+   {
+    "dial": 0.25,
+    "share_sent": 0.164,
+    "balanced_accuracy": {
+     "value": 0.88,
+     "low": 0.8609,
+     "high": 0.8981
+    },
+    "usd_per_1000_claims": 0.329396,
+    "typical_ms": 173.1,
+    "slowest_5pct_ms": 1839.2
+   },
+   {
+    "dial": 0.3,
+    "share_sent": 0.1893,
+    "balanced_accuracy": {
+     "value": 0.8907,
+     "low": 0.8724,
+     "high": 0.9087
+    },
+    "usd_per_1000_claims": 0.380063,
+    "typical_ms": 175.9,
+    "slowest_5pct_ms": 1915.0
+   },
+   {
+    "dial": 0.35,
+    "share_sent": 0.2273,
+    "balanced_accuracy": {
+     "value": 0.9051,
+     "low": 0.8884,
+     "high": 0.9211
+    },
+    "usd_per_1000_claims": 0.456063,
+    "typical_ms": 181.8,
+    "slowest_5pct_ms": 1980.6
+   },
+   {
+    "dial": 0.4,
+    "share_sent": 0.276,
+    "balanced_accuracy": {
+     "value": 0.9186,
+     "low": 0.903,
+     "high": 0.9346
+    },
+    "usd_per_1000_claims": 0.553396,
+    "typical_ms": 189.1,
+    "slowest_5pct_ms": 2060.7
+   },
+   {
+    "dial": 0.45,
+    "share_sent": 0.3153,
+    "balanced_accuracy": {
+     "value": 0.9241,
+     "low": 0.9085,
+     "high": 0.9389
+    },
+    "usd_per_1000_claims": 0.632063,
+    "typical_ms": 198.8,
+    "slowest_5pct_ms": 2112.6
+   },
+   {
+    "dial": 0.5,
+    "share_sent": 0.352,
+    "balanced_accuracy": {
+     "value": 0.9272,
+     "low": 0.9122,
+     "high": 0.9421
+    },
+    "usd_per_1000_claims": 0.705396,
+    "typical_ms": 211.3,
+    "slowest_5pct_ms": 2134.8
+   },
+   {
+    "dial": 0.55,
+    "share_sent": 0.398,
+    "balanced_accuracy": {
+     "value": 0.9329,
+     "low": 0.9187,
+     "high": 0.9469
+    },
+    "usd_per_1000_claims": 0.797396,
+    "typical_ms": 226.0,
+    "slowest_5pct_ms": 2213.2
+   },
+   {
+    "dial": 0.6,
+    "share_sent": 0.448,
+    "balanced_accuracy": {
+     "value": 0.9407,
+     "low": 0.9283,
+     "high": 0.9535
+    },
+    "usd_per_1000_claims": 0.897396,
+    "typical_ms": 244.1,
+    "slowest_5pct_ms": 2315.8
+   },
+   {
+    "dial": 0.65,
+    "share_sent": 0.5053,
+    "balanced_accuracy": {
+     "value": 0.9453,
+     "low": 0.9328,
+     "high": 0.9575
+    },
+    "usd_per_1000_claims": 1.012063,
+    "typical_ms": 694.2,
+    "slowest_5pct_ms": 2447.8
+   },
+   {
+    "dial": 0.7,
+    "share_sent": 0.5573,
+    "balanced_accuracy": {
+     "value": 0.9477,
+     "low": 0.935,
+     "high": 0.96
+    },
+    "usd_per_1000_claims": 1.116063,
+    "typical_ms": 965.1,
+    "slowest_5pct_ms": 2486.0
+   },
+   {
+    "dial": 0.75,
+    "share_sent": 0.6053,
+    "balanced_accuracy": {
+     "value": 0.9549,
+     "low": 0.943,
+     "high": 0.9662
+    },
+    "usd_per_1000_claims": 1.212063,
+    "typical_ms": 1080.4,
+    "slowest_5pct_ms": 2544.3
+   },
+   {
+    "dial": 0.8,
+    "share_sent": 0.6727,
+    "balanced_accuracy": {
+     "value": 0.956,
+     "low": 0.9436,
+     "high": 0.9674
+    },
+    "usd_per_1000_claims": 1.34673,
+    "typical_ms": 1171.7,
+    "slowest_5pct_ms": 2578.5
+   },
+   {
+    "dial": 0.85,
+    "share_sent": 0.7473,
+    "balanced_accuracy": {
+     "value": 0.9553,
+     "low": 0.9427,
+     "high": 0.9671
+    },
+    "usd_per_1000_claims": 1.496063,
+    "typical_ms": 1257.8,
+    "slowest_5pct_ms": 2631.5
+   },
+   {
+    "dial": 0.9,
+    "share_sent": 0.8233,
+    "balanced_accuracy": {
+     "value": 0.9547,
+     "low": 0.9422,
+     "high": 0.9667
+    },
+    "usd_per_1000_claims": 1.648063,
+    "typical_ms": 1344.7,
+    "slowest_5pct_ms": 2667.6
+   },
+   {
+    "dial": 0.95,
+    "share_sent": 0.9213,
+    "balanced_accuracy": {
+     "value": 0.9528,
+     "low": 0.9406,
+     "high": 0.9643
+    },
+    "usd_per_1000_claims": 1.844063,
+    "typical_ms": 1446.6,
+    "slowest_5pct_ms": 2741.5
+   },
+   {
+    "dial": 1.0,
+    "share_sent": 1.0,
+    "balanced_accuracy": {
+     "value": 0.948,
+     "low": 0.9354,
+     "high": 0.9599
+    },
+    "usd_per_1000_claims": 2.001396,
+    "typical_ms": 1499.2,
+    "slowest_5pct_ms": 2762.3
+   }
+  ],
+  "sample_b": [
+   {
+    "dial": 0.0,
+    "share_sent": 0.0,
+    "balanced_accuracy": {
+     "value": 0.7393,
+     "low": 0.7141,
+     "high": 0.7639
+    },
+    "usd_per_1000_claims": 0.001387,
+    "typical_ms": 155.6,
+    "slowest_5pct_ms": 295.9
+   },
+   {
+    "dial": 0.05,
+    "share_sent": 0.0427,
+    "balanced_accuracy": {
+     "value": 0.7558,
+     "low": 0.7306,
+     "high": 0.7804
+    },
+    "usd_per_1000_claims": 0.08672,
+    "typical_ms": 161.1,
+    "slowest_5pct_ms": 374.7
+   },
+   {
+    "dial": 0.1,
+    "share_sent": 0.0847,
+    "balanced_accuracy": {
+     "value": 0.7746,
+     "low": 0.7511,
+     "high": 0.7981
+    },
+    "usd_per_1000_claims": 0.17072,
+    "typical_ms": 161.8,
+    "slowest_5pct_ms": 1346.1
+   },
+   {
+    "dial": 0.15,
+    "share_sent": 0.1173,
+    "balanced_accuracy": {
+     "value": 0.7877,
+     "low": 0.7642,
+     "high": 0.8109
+    },
+    "usd_per_1000_claims": 0.236053,
+    "typical_ms": 166.6,
+    "slowest_5pct_ms": 1529.8
+   },
+   {
+    "dial": 0.2,
+    "share_sent": 0.1493,
+    "balanced_accuracy": {
+     "value": 0.799,
+     "low": 0.7767,
+     "high": 0.8212
+    },
+    "usd_per_1000_claims": 0.300053,
+    "typical_ms": 168.1,
+    "slowest_5pct_ms": 1722.6
+   },
+   {
+    "dial": 0.25,
+    "share_sent": 0.1853,
+    "balanced_accuracy": {
+     "value": 0.8076,
+     "low": 0.7849,
+     "high": 0.8301
+    },
+    "usd_per_1000_claims": 0.372053,
+    "typical_ms": 176.0,
+    "slowest_5pct_ms": 1862.5
+   },
+   {
+    "dial": 0.3,
+    "share_sent": 0.224,
+    "balanced_accuracy": {
+     "value": 0.8189,
+     "low": 0.7965,
+     "high": 0.8411
+    },
+    "usd_per_1000_claims": 0.449387,
+    "typical_ms": 178.4,
+    "slowest_5pct_ms": 1944.2
+   },
+   {
+    "dial": 0.35,
+    "share_sent": 0.264,
+    "balanced_accuracy": {
+     "value": 0.8291,
+     "low": 0.8074,
+     "high": 0.8506
+    },
+    "usd_per_1000_claims": 0.529387,
+    "typical_ms": 183.5,
+    "slowest_5pct_ms": 2045.2
+   },
+   {
+    "dial": 0.4,
+    "share_sent": 0.3133,
+    "balanced_accuracy": {
+     "value": 0.8386,
+     "low": 0.8173,
+     "high": 0.8591
+    },
+    "usd_per_1000_claims": 0.628053,
+    "typical_ms": 192.0,
+    "slowest_5pct_ms": 2157.4
+   },
+   {
+    "dial": 0.45,
+    "share_sent": 0.3627,
+    "balanced_accuracy": {
+     "value": 0.8542,
+     "low": 0.835,
+     "high": 0.8732
+    },
+    "usd_per_1000_claims": 0.72672,
+    "typical_ms": 203.9,
+    "slowest_5pct_ms": 2191.5
+   },
+   {
+    "dial": 0.5,
+    "share_sent": 0.4013,
+    "balanced_accuracy": {
+     "value": 0.8662,
+     "low": 0.8473,
+     "high": 0.8849
+    },
+    "usd_per_1000_claims": 0.804053,
+    "typical_ms": 221.9,
+    "slowest_5pct_ms": 2281.9
+   },
+   {
+    "dial": 0.55,
+    "share_sent": 0.446,
+    "balanced_accuracy": {
+     "value": 0.8727,
+     "low": 0.8547,
+     "high": 0.8901
+    },
+    "usd_per_1000_claims": 0.893387,
+    "typical_ms": 260.2,
+    "slowest_5pct_ms": 2325.1
+   },
+   {
+    "dial": 0.6,
+    "share_sent": 0.4987,
+    "balanced_accuracy": {
+     "value": 0.879,
+     "low": 0.8609,
+     "high": 0.8966
+    },
+    "usd_per_1000_claims": 0.99872,
+    "typical_ms": 374.7,
+    "slowest_5pct_ms": 2368.4
+   },
+   {
+    "dial": 0.65,
+    "share_sent": 0.5547,
+    "balanced_accuracy": {
+     "value": 0.8878,
+     "low": 0.8699,
+     "high": 0.9048
+    },
+    "usd_per_1000_claims": 1.11072,
+    "typical_ms": 979.5,
+    "slowest_5pct_ms": 2412.6
+   },
+   {
+    "dial": 0.7,
+    "share_sent": 0.608,
+    "balanced_accuracy": {
+     "value": 0.8961,
+     "low": 0.8787,
+     "high": 0.9127
+    },
+    "usd_per_1000_claims": 1.217387,
+    "typical_ms": 1117.4,
+    "slowest_5pct_ms": 2466.2
+   },
+   {
+    "dial": 0.75,
+    "share_sent": 0.6613,
+    "balanced_accuracy": {
+     "value": 0.8993,
+     "low": 0.8815,
+     "high": 0.9159
+    },
+    "usd_per_1000_claims": 1.324053,
+    "typical_ms": 1205.0,
+    "slowest_5pct_ms": 2538.0
+   },
+   {
+    "dial": 0.8,
+    "share_sent": 0.7293,
+    "balanced_accuracy": {
+     "value": 0.9063,
+     "low": 0.8896,
+     "high": 0.9223
+    },
+    "usd_per_1000_claims": 1.460053,
+    "typical_ms": 1296.5,
+    "slowest_5pct_ms": 2546.5
+   },
+   {
+    "dial": 0.85,
+    "share_sent": 0.7973,
+    "balanced_accuracy": {
+     "value": 0.9147,
+     "low": 0.8994,
+     "high": 0.9297
+    },
+    "usd_per_1000_claims": 1.596053,
+    "typical_ms": 1357.0,
+    "slowest_5pct_ms": 2597.4
+   },
+   {
+    "dial": 0.9,
+    "share_sent": 0.8667,
+    "balanced_accuracy": {
+     "value": 0.9197,
+     "low": 0.9044,
+     "high": 0.9346
+    },
+    "usd_per_1000_claims": 1.73472,
+    "typical_ms": 1420.3,
+    "slowest_5pct_ms": 2621.1
+   },
+   {
+    "dial": 0.95,
+    "share_sent": 0.9433,
+    "balanced_accuracy": {
+     "value": 0.924,
+     "low": 0.909,
+     "high": 0.9381
+    },
+    "usd_per_1000_claims": 1.888053,
+    "typical_ms": 1462.2,
+    "slowest_5pct_ms": 2670.5
+   },
+   {
+    "dial": 1.0,
+    "share_sent": 1.0,
+    "balanced_accuracy": {
+     "value": 0.9224,
+     "low": 0.9071,
+     "high": 0.9366
+    },
+    "usd_per_1000_claims": 2.001387,
+    "typical_ms": 1501.0,
+    "slowest_5pct_ms": 2687.5
+   }
+  ]
+ }
+}

@@ -23,3 +23,5 @@ web/playwright-report
 # OS / iCloud duplicates
 .DS_Store
 * 2.*
+web/tsconfig.tsbuildinfo
+web/next-env.d.ts
