@@ -6,7 +6,7 @@ Last updated 25 December 2026. "Passed" means the check was run and the result w
 |---|---|---|
 | 1. Measuring stick | Two simple methods run on **all** test sets | **Partly passed.** Done on VitaminC, RAGTruth and SciFact. LLM-AggreFact needs a Hugging Face token. |
 | 2. SG Health 200 | 200 labels, agreement of 0.6 or more | **Waiting.** 50 documents, the labelling page and the agreement script are ready. Summaries need a Gemini key, then people must label. |
-| 3. Strong baselines | Table with accuracy, ranges, cost and speed | **Waiting.** Code is written. MiniCheck runs in the notebook. Gemini needs a key and an approved budget. Neither has been run. |
+| 3. Strong baselines | Table with accuracy, ranges, cost and speed | **Waiting.** Code is written. MiniCheck runs in the notebook. Gemini needs a free key. Neither has been run. |
 | 4. Train mine | Model card with results and seeds | **Waiting.** The full path was tested on a tiny random model. No real training has been run. |
 | 5. Failure hunt | Before and after table | **Not started.** It needs the trained model's mistakes. |
 | 6. Cost dial and serving | Deployed app checks a one-page document | **Partly built.** API, limits, export and cascade are tested locally. The dial shows simulated data and says so. Nothing is deployed. |
@@ -16,12 +16,21 @@ Last updated 25 December 2026. "Passed" means the check was run and the result w
 ## What Ethan needs to do, in order
 
 1. **Accept the LLM-AggreFact terms** on its [Hugging Face page](https://huggingface.co/datasets/lytang/LLM-AggreFact) and make a read token.
-2. **Run the notebook.** Upload `notebooks/train_and_evaluate.ipynb` to [Colab](https://colab.research.google.com), pick a T4 GPU, add the token as a secret called `HF_TOKEN`, and run the cells in order. Upload `store/claimcheck-colab.zip` when asked. The smoke test in section 5 prints how long the full run will take.
+2. **Run the notebook.** [Open it in Colab](https://colab.research.google.com/github/ethandanielangelino/claimcheck/blob/main/notebooks/train_and_evaluate.ipynb), pick the free T4 GPU, add the token as a secret called `HF_TOKEN`, and run the cells in order. The smoke test in section 5 prints how long the full run will take.
 3. **Unzip `claimcheck-results.zip`** in the repo root.
-4. **Put a Gemini key in `.env.local`** and approve a budget (below).
+4. **Make a free Gemini key** in a Google AI Studio project with **no billing account linked**. Put it in `.env.local` with `CLAIMCHECK_GEMINI_TIER=free`.
 5. **Label the claims**, about two evenings, and ask a friend for 60.
 
-## Estimated Gemini cost
+## Staying free
+
+Decided on 25 December 2026: this project spends nothing for now.
+
+- **Gemini** is off until a tier is set. Google cannot charge a project with no billing account. The code cannot check this, so the key's owner must. Free daily limits differ by account and are shown in [AI Studio](https://aistudio.google.com/rate-limit). When a run hits one it saves its answers and stops. Run the same command later to carry on.
+- **Free-tier text may be used to improve Google's products.** That is fine for the public data here, but not for what visitors paste, so the site does not offer the large model.
+- **The cost dial uses list prices**, because it answers what each setting *would* cost. That is not money spent.
+- **Training** uses a free Colab or Kaggle GPU. **Checks** run on GitHub Actions, which is free for public repos.
+
+## What the Gemini runs would cost if paid
 
 Prices from the [Gemini price page](https://ai.google.dev/gemini-api/docs/pricing) on 25 December 2026. Token counts are estimated, slightly high.
 

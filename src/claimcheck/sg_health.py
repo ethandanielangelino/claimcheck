@@ -164,8 +164,10 @@ def _summarise_gemini(model: str, prompt: str) -> tuple[str, float]:
 
     from google import genai
 
-    from .llm import cost
+    from .llm import cost, spend_limit, tier
 
+    if tier() == "paid" and spend_limit() <= 0:
+        raise SystemExit("The spending limit is $0, so nothing was sent.")
     client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
     reply = client.models.generate_content(model=model, contents=prompt)
     u = reply.usage_metadata

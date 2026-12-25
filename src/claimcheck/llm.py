@@ -3,6 +3,10 @@
 Newer Gemini models ignore the temperature setting, so a repeat run can differ slightly. The saved
 answers in results/llm_cache/ are therefore the only exact way to reproduce the numbers. They hold
 labels, token counts and timings, never source text.
+
+Nothing is sent until CLAIMCHECK_GEMINI_TIER is set:
+  free  the key's Google project has NO billing account linked, so Google cannot charge for it
+  paid  billing is linked; CLAIMCHECK_SPEND_LIMIT_USD (default 0) is the hard limit
 """
 
 from __future__ import annotations
@@ -24,6 +28,25 @@ PROMPT_VERSION = "judge_v1"
 FREE_CALLS = 200  # above this many new calls, a person must approve the estimate first
 WORDS_TO_TOKENS = 1.5  # deliberately a little high, so estimates err on the safe side
 OUTPUT_TOKENS_GUESS = 400  # "low" thinking plus a short JSON answer
+
+
+def tier() -> str:
+    """The code cannot see whether a key has billing, so a person must say so on purpose."""
+    chosen = os.environ.get("CLAIMCHECK_GEMINI_TIER", "").strip().lower()
+    if chosen not in {"free", "paid"}:
+        raise SystemExit(
+            "Gemini is switched off. To use it at no cost, make a key in a Google AI Studio project "
+            "without billing, then set CLAIMCHECK_GEMINI_TIER=free in .env.local."
+        )
+    return chosen
+
+
+def spend_limit() -> float:
+    return float(os.environ.get("CLAIMCHECK_SPEND_LIMIT_USD") or "0")
+
+
+def is_rate_limit(problem: Exception) -> bool:
+    return getattr(problem, "code", None) == 429
 
 
 class Transport(Protocol):
@@ -96,16 +119,19 @@ class GeminiJudge:
         approved: bool = False,
         cache_dir: Path = RESULTS / "llm_cache",
         transport: Transport = gemini_transport,
-        workers: int = 8,
-        spend_limit: float | None = None,
+        workers: int | None = None,
+        limit: float | None = None,
+        wait: float = 2.0,
     ) -> None:
         self.name = name
         self.approved = approved
         self.transport = transport
-        self.workers = workers
+        self.free = tier() == "free"
+        self.workers = workers or (1 if self.free else 8)
+        self.wait = wait
         self.system = (CONFIG / "prompts" / f"{PROMPT_VERSION}.txt").read_text()
         self.path = cache_dir / f"{name}.jsonl"
-        self.limit = spend_limit or float(os.environ.get("CLAIMCHECK_SPEND_LIMIT_USD", "5"))
+        self.limit = spend_limit() if limit is None else limit
         self.lock = threading.Lock()
         self.saved: dict[str, dict[str, Any]] = {}
         self.latencies_ms: list[float] = []
@@ -118,7 +144,8 @@ class GeminiJudge:
         return hashlib.sha256(raw.encode()).hexdigest()[:32]
 
     def spent(self) -> float:
-        return sum(r["usd"] for r in self.saved.values())
+        """Money actually charged. `usd` is the list price, which the cost dial needs."""
+        return sum(r["billed_usd"] for r in self.saved.values())
 
     def estimate(self, examples: list[Example]) -> tuple[int, float]:
         """(new calls needed, estimated dollars)."""
@@ -129,7 +156,7 @@ class GeminiJudge:
         )
 
     def _ask(self, ex: Example) -> None:
-        if self.spent() >= self.limit:
+        if not self.free and self.spent() >= self.limit:
             raise SystemExit(f"Stopped: spending limit of ${self.limit:.2f} reached.")
         user = f"<source>\n{ex.source}\n</source>\n\n<claim>\n{ex.claim}\n</claim>"
         for attempt in range(5):
@@ -139,10 +166,16 @@ class GeminiJudge:
                 if answer.get("label") not in LABELS:
                     raise ValueError(f"unexpected answer: {answer}")
                 break
-            except Exception:
+            except Exception as problem:
+                if attempt == 4 and is_rate_limit(problem):
+                    raise SystemExit(
+                        f"Rate limit reached. {len(self.saved)} answers are saved. "
+                        "Run the same command again later and it will carry on from here."
+                    ) from None
                 if attempt == 4:
                     raise
-                time.sleep(2**attempt)
+                time.sleep(self.wait * 2**attempt)
+        usd = cost(self.name, tokens_in, tokens_out)
         row = {
             "key": self.key(ex),
             "id": ex.id,
@@ -154,7 +187,8 @@ class GeminiJudge:
             "tokens_in": tokens_in,
             "tokens_out": tokens_out,
             "ms": round((time.perf_counter() - started) * 1000, 1),
-            "usd": cost(self.name, tokens_in, tokens_out),
+            "usd": usd,
+            "billed_usd": 0.0 if self.free else usd,
         }
         with self.lock:
             self.saved[row["key"]] = row
@@ -165,16 +199,18 @@ class GeminiJudge:
     def predict(self, examples: list[Example]) -> list[Prediction]:
         calls, usd = self.estimate(examples)
         if calls:
-            print(f"{self.name}: {calls} new calls, estimated ${usd:.2f}, limit ${self.limit:.2f}")
+            plan = "free tier, no charge" if self.free else f"limit ${self.limit:.2f}"
+            print(f"{self.name}: {calls} new calls, list price about ${usd:.2f} ({plan})")
             if calls > FREE_CALLS and not self.approved:
-                raise SystemExit(
-                    "More than 200 paid calls. Check the cost, then add --approve-cost."
-                )
-            if self.spent() + usd > self.limit:
+                raise SystemExit("More than 200 calls. Check the numbers, then add --approve-cost.")
+            if not self.free and self.spent() + usd > self.limit:
                 raise SystemExit("The estimate is over the spending limit. Nothing was sent.")
             todo = {self.key(e): e for e in examples if self.key(e) not in self.saved}
-            with ThreadPoolExecutor(self.workers) as pool:
+            pool = ThreadPoolExecutor(self.workers)
+            try:
                 list(pool.map(self._ask, todo.values()))
+            finally:  # after a stop, do not send the calls that are still queued
+                pool.shutdown(cancel_futures=True)
         rows = [self.saved[self.key(e)] for e in examples]
         self.latencies_ms = [r["ms"] for r in rows]
         return [to_prediction(r, r["usd"]) for r in rows]

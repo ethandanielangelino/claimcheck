@@ -59,11 +59,15 @@ uv run uvicorn api.main:app --port 8000
 cd web && npm install && NEXT_PUBLIC_API_URL=http://localhost:8000 npm run dev
 ```
 
-Until the trained model is installed, the API uses word overlap and says so in every answer. To train, open [notebooks/train_and_evaluate.ipynb](notebooks/train_and_evaluate.ipynb) on a free Colab or Kaggle GPU.
+Until the trained model is installed, the API uses word overlap and says so in every answer. To train, [open the notebook in Colab](https://colab.research.google.com/github/ethandanielangelino/claimcheck/blob/main/notebooks/train_and_evaluate.ipynb) and pick the free T4 GPU.
+
+## What it costs
+
+Nothing, by default. The data, training notebook, tests and simple baselines all use free tools. Gemini is switched off until you set `CLAIMCHECK_GEMINI_TIER`, both spending caps start at $0, and the public site does not offer the large model.
 
 ## Data and licences
 
-My code is MIT. The data keeps its own licences:
+My code is [MIT](LICENSE). The data keeps its own licences:
 
 | Data | Used for | Licence |
 |---|---|---|

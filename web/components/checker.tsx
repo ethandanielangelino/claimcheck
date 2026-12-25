@@ -5,6 +5,8 @@ import { Desk } from "@/components/desk";
 import { EXAMPLE, type Claim } from "@/lib/claims";
 
 const API = process.env.NEXT_PUBLIC_API_URL;
+// Off by default: the large model costs money, and visitors' text would leave this server.
+const LARGE = process.env.NEXT_PUBLIC_LARGE_MODEL === "on";
 const MAX_SOURCE = 20_000;
 const MAX_TEXT = 6_000;
 
@@ -77,10 +79,10 @@ export function Checker() {
             <Field id="source" label="Paste the source" rows={9} max={MAX_SOURCE} value={source} set={setSource} />
             <Field id="text" label="Paste what the AI wrote about it" rows={9} max={MAX_TEXT} value={text} set={setText} />
           </div>
-          <label className="mt-3 flex min-h-11 items-start gap-3 py-2">
+          {LARGE && <label className="mt-3 flex min-h-11 items-start gap-3 py-2">
             <input type="checkbox" className="mt-0.5 size-6 shrink-0" checked={large} onChange={(e) => setLarge(e.target.checked)} />
             <span>Send the claims my small model is unsure about to a large one. This sends your text to Google.</span>
-          </label>
+          </label>}
           <p className="my-3 max-w-prose text-soft">Your text is checked in memory and not stored. Please do not paste anything private.</p>
           <button className="button" disabled={busy}>{busy ? "Checking" : "Check these claims"}</button>
           <p role="status" className="mt-3">{busy ? "Reading both texts. The first check after a quiet spell is slower while the server wakes up." : ""}</p>

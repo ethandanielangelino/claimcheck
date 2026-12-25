@@ -89,6 +89,16 @@ def test_api_says_when_it_uses_the_stand_in(client):
     assert client.get("/health").json()["large_model_available"] is False
 
 
+def test_large_model_stays_off_at_zero_budget(client, monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEY", "x")
+    monkeypatch.setattr(main, "budget", DailyBudget(0.0, main.STORE / "unused.json"))
+    monkeypatch.setattr(main, "ask_large", lambda *_: pytest.fail("a large model was called"))
+    monkeypatch.setitem(main.state, "dial", 1.0)
+    reply = client.post("/check", json={"source": SOURCE, "text": TEXT, "use_large_model": True})
+    assert reply.status_code == 200
+    assert client.get("/health").json()["large_model_available"] is False
+
+
 def test_api_limits_size_without_repeating_the_input(client):
     reply = client.post("/check", json={"source": "secret words " * 5000, "text": TEXT})
     assert reply.status_code == 422 and "secret" not in reply.text

@@ -40,7 +40,7 @@ SITE = os.environ.get("CLAIMCHECK_SITE", "http://localhost:3000")
 per_visitor = RateLimit(int(os.environ.get("CLAIMCHECK_PER_MINUTE", "10")))
 everyone = RateLimit(60)
 budget = DailyBudget(
-    float(os.environ.get("CLAIMCHECK_DAILY_CAP_USD", "0.50")),
+    float(os.environ.get("CLAIMCHECK_DAILY_CAP_USD", "0")),
     Path(os.environ.get("CLAIMCHECK_SPEND_FILE", STORE / "spend.json")),
 )
 worker = ThreadPoolExecutor(1)  # one check at a time: the free host has two small CPU cores
@@ -149,7 +149,9 @@ def health() -> dict[str, Any]:
 async def check_text(body: CheckRequest, request: Request) -> dict[str, Any]:
     if not per_visitor.allow(visitor(request)) or not everyone.allow("all"):
         raise HTTPException(429, "Too many checks. Please wait a minute and try again.")
-    large = body.use_large_model and bool(os.environ.get("GEMINI_API_KEY"))
+    # Off unless the owner sets a daily cap above zero. Never use a free-tier key here: Google may
+    # use free-tier text to improve its products, and this text belongs to visitors.
+    large = body.use_large_model and bool(os.environ.get("GEMINI_API_KEY")) and budget.left() > 0
     started = time.perf_counter()
     deadline = time.monotonic() + TIMEOUT_SECONDS
 
