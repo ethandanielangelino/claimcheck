@@ -1,0 +1,149 @@
+{
+  "machine_prices": {
+    "local_machine": {
+      "usd_per_hour": 0.03,
+      "name": "Hugging Face Spaces CPU Upgrade (8 vCPU, 32 GB)",
+      "source": "https://huggingface.co/pricing"
+    },
+    "gpu_machine": {
+      "usd_per_hour": 0.4,
+      "name": "Hugging Face Spaces Nvidia T4 small",
+      "source": "https://huggingface.co/pricing"
+    }
+  },
+  "methods": {
+    "always_supported": {
+      "name": "Always say supported",
+      "threshold": {
+        "value": 0.5,
+        "chosen_on": "fixed in advance"
+      },
+      "datasets": {
+        "ragtruth_test": {
+          "claims": 3000,
+          "documents": 438,
+          "balanced_accuracy": {
+            "value": 0.5,
+            "low": 0.5,
+            "high": 0.5
+          },
+          "unsupported_caught": 0.0,
+          "supported_passed": 1.0,
+          "auroc": 0.5,
+          "speed": {
+            "typical_ms": 0.001,
+            "slowest_5pct_ms": 0.001,
+            "machine": "Darwin arm64, 10 CPU cores"
+          },
+          "usd_per_1000_claims": 0.0,
+          "run_at": "2026-12-25T07:12:01+00:00"
+        },
+        "scifact": {
+          "claims": 1258,
+          "documents": 667,
+          "balanced_accuracy": {
+            "value": 0.5,
+            "low": 0.5,
+            "high": 0.5
+          },
+          "unsupported_caught": 0.0,
+          "supported_passed": 1.0,
+          "auroc": 0.5,
+          "speed": {
+            "typical_ms": 0.001,
+            "slowest_5pct_ms": 0.001,
+            "machine": "Darwin arm64, 10 CPU cores"
+          },
+          "usd_per_1000_claims": 0.0,
+          "run_at": "2026-12-25T07:12:01+00:00"
+        },
+        "vitaminc_test": {
+          "claims": 3000,
+          "documents": 1308,
+          "balanced_accuracy": {
+            "value": 0.5,
+            "low": 0.5,
+            "high": 0.5
+          },
+          "unsupported_caught": 0.0,
+          "supported_passed": 1.0,
+          "auroc": 0.5,
+          "speed": {
+            "typical_ms": 0.001,
+            "slowest_5pct_ms": 0.001,
+            "machine": "Darwin arm64, 10 CPU cores"
+          },
+          "usd_per_1000_claims": 0.0,
+          "run_at": "2026-12-25T07:12:00+00:00"
+        }
+      }
+    },
+    "word_overlap": {
+      "name": "Word overlap",
+      "threshold": {
+        "value": 0.54,
+        "chosen_on": "vitaminc_val + ragtruth_val",
+        "validation_score": 0.6338
+      },
+      "datasets": {
+        "ragtruth_test": {
+          "claims": 3000,
+          "documents": 438,
+          "balanced_accuracy": {
+            "value": 0.6758,
+            "low": 0.6508,
+            "high": 0.701
+          },
+          "unsupported_caught": 0.8379,
+          "supported_passed": 0.5137,
+          "auroc": 0.7437,
+          "speed": {
+            "typical_ms": 0.478,
+            "slowest_5pct_ms": 4.77,
+            "machine": "Darwin arm64, 10 CPU cores"
+          },
+          "usd_per_1000_claims": 1.6e-05,
+          "run_at": "2026-12-25T07:12:15+00:00"
+        },
+        "scifact": {
+          "claims": 1258,
+          "documents": 667,
+          "balanced_accuracy": {
+            "value": 0.6745,
+            "low": 0.6513,
+            "high": 0.6988
+          },
+          "unsupported_caught": 0.792,
+          "supported_passed": 0.5571,
+          "auroc": 0.7452,
+          "speed": {
+            "typical_ms": 0.273,
+            "slowest_5pct_ms": 1.434,
+            "machine": "Darwin arm64, 10 CPU cores"
+          },
+          "usd_per_1000_claims": 8e-06,
+          "run_at": "2026-12-25T07:12:16+00:00"
+        },
+        "vitaminc_test": {
+          "claims": 3000,
+          "documents": 1308,
+          "balanced_accuracy": {
+            "value": 0.6073,
+            "low": 0.588,
+            "high": 0.6261
+          },
+          "unsupported_caught": 0.6074,
+          "supported_passed": 0.6072,
+          "auroc": 0.6641,
+          "speed": {
+            "typical_ms": 0.027,
+            "slowest_5pct_ms": 0.043,
+            "machine": "Darwin arm64, 10 CPU cores"
+          },
+          "usd_per_1000_claims": 0.0,
+          "run_at": "2026-12-25T07:12:10+00:00"
+        }
+      }
+    }
+  }
+}

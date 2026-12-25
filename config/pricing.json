@@ -1,0 +1,23 @@
+{
+  "checked_on": "2026-12-25",
+  "local_machine": {
+    "usd_per_hour": 0.03,
+    "name": "Hugging Face Spaces CPU Upgrade (8 vCPU, 32 GB)",
+    "source": "https://huggingface.co/pricing"
+  },
+  "gpu_machine": {
+    "usd_per_hour": 0.4,
+    "name": "Hugging Face Spaces Nvidia T4 small",
+    "source": "https://huggingface.co/pricing"
+  },
+  "llm_usd_per_million_tokens": {
+    "source": "https://ai.google.dev/gemini-api/docs/pricing (Standard tier)",
+    "note": "Output price includes thinking tokens. The 3.8 Flash price doubles on 2027-01-01.",
+    "gemini-3.8-flash": [
+      { "until": "2026-12-31", "input": 0.75, "output": 3.75 },
+      { "until": null, "input": 1.5, "output": 7.5 }
+    ],
+    "gemini-4-hydrogen": [{ "until": null, "input": 1.5, "output": 7.5 }],
+    "gemini-3.5-flash-lite": [{ "until": null, "input": 0.3, "output": 2.5 }]
+  }
+}

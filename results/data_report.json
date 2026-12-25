@@ -1,0 +1,129 @@
+{
+  "sets": {
+    "vitaminc_train": {
+      "claims": 370653,
+      "documents": 22184,
+      "labels": {
+        "supported": 185714,
+        "not_found": 52981,
+        "contradicted": 131958
+      },
+      "parts": {
+        "real": 248953,
+        "synthetic": 121700
+      }
+    },
+    "vitaminc_val": {
+      "claims": 62281,
+      "documents": 2954,
+      "labels": {
+        "not_found": 9009,
+        "contradicted": 22174,
+        "supported": 31098
+      },
+      "parts": {
+        "real": 42137,
+        "synthetic": 20144
+      }
+    },
+    "vitaminc_test": {
+      "claims": 54587,
+      "documents": 3042,
+      "labels": {
+        "not_found": 7241,
+        "contradicted": 19987,
+        "supported": 27359
+      },
+      "parts": {
+        "real": 34383,
+        "synthetic": 20204
+      }
+    },
+    "ragtruth_train": {
+      "claims": 89815,
+      "documents": 2224,
+      "labels": {
+        "supported": 79201,
+        "contradicted": 3951,
+        "not_found": 6663
+      },
+      "parts": {
+        "Summary": 22103,
+        "Data2txt": 41237,
+        "QA": 26475
+      }
+    },
+    "ragtruth_val": {
+      "claims": 11935,
+      "documents": 290,
+      "labels": {
+        "supported": 10491,
+        "not_found": 919,
+        "contradicted": 525
+      },
+      "parts": {
+        "Summary": 3281,
+        "Data2txt": 5455,
+        "QA": 3199
+      }
+    },
+    "ragtruth_test": {
+      "claims": 16930,
+      "documents": 441,
+      "labels": {
+        "supported": 15448,
+        "contradicted": 566,
+        "not_found": 916
+      },
+      "parts": {
+        "Summary": 4623,
+        "Data2txt": 7657,
+        "QA": 4650
+      }
+    },
+    "scifact": {
+      "claims": 1258,
+      "documents": 667,
+      "labels": {
+        "not_found": 485,
+        "contradicted": 265,
+        "supported": 508
+      },
+      "parts": {
+        "train": 919,
+        "dev": 339
+      }
+    }
+  },
+  "leaks_removed": {
+    "vitaminc_val: Wikipedia page used earlier": 773,
+    "vitaminc_test: Wikipedia page used earlier": 610,
+    "ragtruth_test: source text seen in RAGTruth training": {
+      "claims": 430,
+      "parts": {
+        "Summary": 90,
+        "Data2txt": 207,
+        "QA": 133
+      }
+    },
+    "scifact: source text seen in RAGTruth training": {
+      "claims": 0,
+      "parts": {}
+    }
+  },
+  "ragtruth_conversion": {
+    "train": {
+      "marked_parts": 12693,
+      "marked_parts_outside_any_claim": 86,
+      "answers_skipped_bad_quality": 148
+    },
+    "test": {
+      "marked_parts": 1533,
+      "marked_parts_outside_any_claim": 15,
+      "answers_skipped_bad_quality": 25
+    }
+  },
+  "waiting": [
+    "LLM-AggreFact: needs HF_TOKEN with the dataset terms accepted"
+  ]
+}

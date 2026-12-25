@@ -1,0 +1,25 @@
+# secrets
+.env
+.env.*
+!.env.example
+# local environments and heavy artefacts (iCloud-safe *.nosync folders)
+.venv
+.venv.nosync/
+store
+store.nosync/
+*.nosync
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+# web
+web/node_modules
+web/.next
+web/.next.nosync
+web/test-results
+web/playwright-report
+# OS / iCloud duplicates
+.DS_Store
+* 2.*

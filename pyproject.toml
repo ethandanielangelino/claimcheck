@@ -1,0 +1,60 @@
+[project]
+name = "claimcheck"
+version = "0.1.0"
+description = "Does the AI's answer match its source? A small claim-checking model, evaluated against large ones on accuracy, speed and cost."
+readme = "README.md"
+requires-python = ">=3.12,<3.15"
+license = "MIT"
+dependencies = [
+    "numpy>=2.3",
+    "pandas>=2.3",
+    "scikit-learn>=1.10",
+    "datasets>=5.2",
+    "huggingface-hub>=1.0",
+    "tokenizers>=0.22",
+    "onnxruntime>=1.32",
+    "python-dotenv>=1.1",
+]
+
+[project.optional-dependencies]
+train = [
+    "torch>=2.16",
+    "transformers>=5.27",
+    "sentencepiece>=0.2",
+    "onnx>=1.24",
+    "matplotlib>=3.10",
+]
+llm = ["google-genai>=1.50"]
+serve = ["fastapi>=0.168", "uvicorn>=0.38"]
+
+[dependency-groups]
+dev = ["pytest>=9", "ruff>=0.14", "mypy>=1.19", "httpx>=0.28", "pandas-stubs", "jupyter>=1.1"]
+
+[project.scripts]
+claimcheck = "claimcheck.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/claimcheck"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["web", "notebooks"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+ignore = ["E501", "RUF001", "RUF002", "RUF003"]
+
+[tool.mypy]
+python_version = "3.12"
+files = ["src/claimcheck", "api"]
+ignore_missing_imports = true
+warn_unused_ignores = true
+check_untyped_defs = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
