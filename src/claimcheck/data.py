@@ -30,7 +30,14 @@ VAL_SHARE = 0.10
 SHINGLE = 13  # words in a row; long enough that a match is a copy, not a coincidence
 OVERLAP_LIMIT = 0.30  # a test document is dropped if this share of it appears in training
 
-TEST_SETS = ("vitaminc_test", "ragtruth_test", "scifact", "aggrefact_dev", "aggrefact_test")
+TEST_SETS = (
+    "vitaminc_test",
+    "ragtruth_test",
+    "scifact",
+    "aggrefact_dev",
+    "aggrefact_test",
+    "sg_health",
+)
 VAL_SETS = ("vitaminc_val", "ragtruth_val")
 
 
@@ -48,10 +55,16 @@ def save(name: str, examples: Iterable[Example]) -> int:
 
 
 def available(name: str) -> bool:
+    if name == "sg_health":
+        return (ROOT / "sg_health" / "labels" / "ethan.json").exists()
     return (PROCESSED / f"{name}.jsonl").exists() or name.startswith("fixture")
 
 
 def load(name: str) -> list[Example]:
+    if name == "sg_health":
+        from .sg_health import load_examples
+
+        return load_examples()
     path = PROCESSED / f"{name}.jsonl"
     if name.startswith("fixture"):
         path = ROOT / "tests" / "data" / f"{name}.jsonl"
